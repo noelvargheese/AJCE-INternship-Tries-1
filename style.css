@@ -1,5 +1,6 @@
 /* ===========================
    ENIGMATIC, ELEGANT & BARBARIC DESIGN
+   Black Background with Red Foregrounds
    =========================== */
 
 * {
@@ -10,20 +11,20 @@
 
 /* Dark, mysterious color palette */
 :root {
-    --dark-bg: #0a0e27;
-    --darker-bg: #050812;
-    --accent-gold: #d4af37;
-    --accent-crimson: #8b0000;
-    --accent-silver: #c0c0c0;
-    --text-light: #e8e8e8;
-    --text-muted: #a0a0a0;
-    --neon-purple: #9d4edd;
-    --neon-cyan: #00d4ff;
+    --dark-bg: #000000;
+    --darker-bg: #0a0a0a;
+    --accent-gold: #ff0000;
+    --accent-crimson: #cc0000;
+    --accent-silver: #ff3333;
+    --text-light: #ff4444;
+    --text-muted: #cc3333;
+    --neon-purple: #ff1a1a;
+    --neon-cyan: #ff0000;
 }
 
 body {
     font-family: 'Outfit', sans-serif;
-    background: linear-gradient(135deg, var(--darker-bg) 0%, #1a1f3a 50%, #0f1428 100%);
+    background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
     color: var(--text-light);
     overflow-x: hidden;
     position: relative;
@@ -32,42 +33,43 @@ body {
 
 /* ===== CURSOR EFFECTS ===== */
 .cursor-dot {
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     background: var(--accent-gold);
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
     z-index: 9999;
-    box-shadow: 0 0 20px var(--accent-gold);
+    box-shadow: 0 0 30px var(--accent-gold), 0 0 50px var(--accent-gold);
     transition: all 0.1s ease-out;
 }
 
 .cursor-dot.hovered {
-    width: 12px;
-    height: 12px;
+    width: 20px;
+    height: 20px;
     background: var(--accent-crimson);
-    box-shadow: 0 0 30px var(--accent-crimson);
+    box-shadow: 0 0 50px var(--accent-crimson), 0 0 80px var(--accent-crimson);
 }
 
 .cursor-outline {
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--accent-gold);
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--accent-gold);
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
     z-index: 9998;
-    opacity: 0.6;
+    opacity: 0.8;
     transition: all 0.3s ease-out;
+    box-shadow: 0 0 20px var(--accent-gold);
 }
 
 .cursor-outline.hovered {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     border-color: var(--accent-crimson);
     opacity: 1;
-    box-shadow: inset 0 0 20px var(--accent-crimson);
+    box-shadow: inset 0 0 30px var(--accent-crimson), 0 0 40px var(--accent-crimson);
 }
 
 /* ===== BACKGROUND ORBS ===== */
@@ -125,6 +127,54 @@ body {
     }
 }
 
+@keyframes scrollDown {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--accent-gold), 0 0 30px var(--accent-crimson);
+    }
+    50% {
+        box-shadow: 0 0 40px var(--accent-gold), 0 0 60px var(--accent-crimson);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 .fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;
@@ -152,16 +202,16 @@ body {
 
 /* ===== SIDEBAR ===== */
 .sidebar {
-    background: rgba(20, 25, 50, 0.6);
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(20, 0, 0, 0.8);
+    border: 2px solid var(--accent-gold);
     border-radius: 15px;
-    padding: 30px;
+    padding: 35px;
     backdrop-filter: blur(10px);
     position: sticky;
     top: 40px;
     height: fit-content;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-    border-left: 3px solid var(--accent-gold);
+    box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3), inset 0 0 20px rgba(255, 0, 0, 0.1);
+    border-left: 5px solid var(--accent-gold);
 }
 
 /* ===== PROFILE IMAGE ===== */
@@ -178,7 +228,7 @@ body {
     position: absolute;
     top: 5px;
     left: 5px;
-    opacity: 0.3;
+    opacity: 0.5;
 }
 
 .profile-img {
@@ -186,29 +236,31 @@ body {
     height: 200px;
     border-radius: 15px;
     object-fit: cover;
-    border: 2px solid var(--accent-gold);
+    border: 3px solid var(--accent-gold);
     position: relative;
     z-index: 1;
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
     transition: all 0.3s ease;
 }
 
 .profile-img:hover {
-    box-shadow: 0 0 50px rgba(139, 0, 0, 0.8);
-    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(255, 0, 0, 1), inset 0 0 20px rgba(255, 0, 0, 0.5);
+    transform: scale(1.08) rotate(-2deg);
 }
 
 /* ===== SECTION TITLES ===== */
 .section-title {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 20px;
     background: linear-gradient(90deg, var(--accent-gold), var(--accent-silver));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    animation: slideInRight 0.8s ease-out;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
 }
 
 .text-light {
@@ -236,32 +288,32 @@ body {
     align-items: center;
     gap: 12px;
     margin-bottom: 15px;
-    font-size: 13px;
-    color: var(--text-muted);
+    font-size: 14px;
+    color: var(--text-light);
     transition: all 0.3s ease;
 }
 
 .contact-list li i {
     color: var(--accent-gold);
-    font-size: 16px;
+    font-size: 18px;
     min-width: 20px;
 }
 
 .contact-list li:hover {
     color: var(--accent-gold);
-    transform: translateX(5px);
+    transform: translateX(8px);
 }
 
 .contact-list a {
-    color: var(--neon-cyan);
+    color: var(--accent-gold);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     transition: all 0.3s ease;
 }
 
 .contact-list a:hover {
-    color: var(--accent-gold);
-    text-shadow: 0 0 10px var(--accent-gold);
+    color: var(--accent-crimson);
+    text-shadow: 0 0 15px var(--accent-gold);
 }
 
 /* ===== EDUCATION ===== */
@@ -272,7 +324,7 @@ body {
 .edu-item {
     margin-bottom: 20px;
     padding-bottom: 20px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(255, 0, 0, 0.3);
 }
 
 .edu-item:last-child {
@@ -280,14 +332,14 @@ body {
 }
 
 .edu-item .date {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--accent-gold);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 5px;
 }
 
 .edu-item .inst-name {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--text-light);
     margin-bottom: 5px;
@@ -296,9 +348,9 @@ body {
 }
 
 .edu-item .degree {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.5;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
 }
 
 /* ===== SKILLS ===== */
@@ -309,74 +361,79 @@ body {
 .skills-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
 }
 
 .skill-tag {
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid var(--accent-gold);
+    background: rgba(255, 0, 0, 0.15);
+    border: 2px solid var(--accent-gold);
     color: var(--accent-gold);
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
 }
 
 .skill-tag:hover {
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(139, 0, 0, 0.2));
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.4), rgba(255, 0, 0, 0.2));
     border-color: var(--accent-crimson);
     color: var(--accent-crimson);
-    box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
-    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+    transform: scale(1.15);
 }
 
 /* ===== MAIN CONTENT ===== */
 .main-content {
-    background: rgba(15, 20, 40, 0.4);
+    background: rgba(10, 0, 0, 0.6);
     border-radius: 15px;
-    padding: 40px;
-    border: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 45px;
+    border: 2px solid var(--accent-gold);
     backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
 }
 
 /* ===== HEADER ===== */
 .header {
     margin-bottom: 50px;
-    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    border-bottom: 3px solid var(--accent-gold);
     padding-bottom: 30px;
+    animation: slideInRight 1s ease-out;
 }
 
 .name {
-    font-size: 48px;
-    font-weight: 800;
-    letter-spacing: 3px;
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 4px;
     margin-bottom: 10px;
     background: linear-gradient(135deg, var(--accent-gold), var(--accent-silver));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    text-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+    animation: pulseGlow 3s ease-in-out infinite;
 }
 
 .job-title {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--accent-crimson);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--accent-gold);
     text-transform: uppercase;
     margin-bottom: 15px;
     font-family: 'Playfair Display', serif;
+    animation: slideInLeft 1s ease-out;
 }
 
 .header-line {
-    width: 100px;
-    height: 2px;
+    width: 150px;
+    height: 3px;
     background: linear-gradient(90deg, var(--accent-gold), transparent);
     margin-top: 15px;
+    animation: slideInRight 1.5s ease-out;
 }
 
 /* ===== PROFILE SECTION ===== */
@@ -385,14 +442,15 @@ body {
 }
 
 .profile-text {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 2;
+    color: var(--text-light);
     text-align: justify;
-    background: rgba(212, 175, 55, 0.05);
-    padding: 20px;
-    border-left: 3px solid var(--accent-gold);
+    background: rgba(255, 0, 0, 0.08);
+    padding: 25px;
+    border-left: 4px solid var(--accent-gold);
     border-radius: 5px;
+    animation: scrollDown 2s ease-in-out infinite;
 }
 
 /* ===== EXPERIENCE SECTION ===== */
@@ -402,17 +460,19 @@ body {
 
 .exp-item {
     margin-bottom: 30px;
-    padding: 25px;
-    background: rgba(212, 175, 55, 0.08);
+    padding: 30px;
+    background: rgba(255, 0, 0, 0.12);
     border-radius: 10px;
-    border-left: 4px solid var(--accent-crimson);
+    border-left: 5px solid var(--accent-gold);
     transition: all 0.3s ease;
+    animation: slideInRight 0.8s ease-out;
 }
 
 .exp-item:hover {
-    background: rgba(212, 175, 55, 0.15);
-    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.3);
-    transform: translateX(10px);
+    background: rgba(255, 0, 0, 0.2);
+    box-shadow: 0 8px 30px rgba(255, 0, 0, 0.6);
+    transform: translateX(15px);
+    border-left-color: var(--accent-crimson);
 }
 
 .exp-header {
@@ -424,7 +484,7 @@ body {
 }
 
 .exp-title {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--text-light);
     text-transform: uppercase;
@@ -434,11 +494,11 @@ body {
 .exp-role {
     color: var(--accent-gold);
     font-weight: 600;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .exp-date {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--accent-gold);
     font-weight: 600;
     white-space: nowrap;
@@ -450,11 +510,11 @@ body {
 }
 
 .exp-list li {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-light);
     margin-bottom: 12px;
-    padding-left: 20px;
+    padding-left: 25px;
     position: relative;
 }
 
@@ -462,8 +522,9 @@ body {
     content: "▸";
     position: absolute;
     left: 0;
-    color: var(--accent-crimson);
+    color: var(--accent-gold);
     font-weight: bold;
+    font-size: 18px;
 }
 
 /* ===== REFERENCES SECTION ===== */
@@ -478,23 +539,24 @@ body {
 }
 
 .ref-item {
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    padding: 25px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid var(--accent-gold);
+    padding: 30px;
     border-radius: 10px;
     transition: all 0.3s ease;
     cursor: pointer;
+    animation: slideInLeft 0.8s ease-out;
 }
 
 .ref-item:hover {
-    background: rgba(212, 175, 55, 0.2);
-    border-color: var(--accent-gold);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-    transform: translateY(-5px);
+    background: rgba(255, 0, 0, 0.25);
+    border-color: var(--accent-crimson);
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.8);
+    transform: translateY(-10px);
 }
 
 .ref-name {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--accent-gold);
     margin-bottom: 8px;
@@ -503,15 +565,15 @@ body {
 }
 
 .ref-desc {
-    font-size: 13px;
-    color: var(--text-muted);
+    font-size: 14px;
+    color: var(--text-light);
     margin-bottom: 12px;
     font-style: italic;
 }
 
 .ref-phone {
-    font-size: 13px;
-    color: var(--neon-cyan);
+    font-size: 14px;
+    color: var(--accent-gold);
     font-weight: 600;
 }
 
